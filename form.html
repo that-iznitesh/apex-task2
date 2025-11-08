@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Professional Contact Form & To-Do List</title>
+<style>
+  /* Reset and base styles */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f5f6fa;
+    color: #333;
+  }
+  
+  /* Flexbox for navigation */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    background-color: #34495e;
+    padding: 1rem 2rem;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    color: #1abc9c;
+  }
+
+  /* Grid layout for main page */
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Responsive: single column on small screens */
+  @media (max-width: 768px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Contact Form Styling */
+  form.contact-form {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  form.contact-form h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+  }
+  form.contact-form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+  form.contact-form input[type="text"],
+  form.contact-form input[type="email"],
+  form.contact-form textarea {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  form.contact-form input[type="text"]:focus,
+  form.contact-form input[type="email"]:focus,
+  form.contact-form textarea:focus {
+    border-color: #1abc9c;
+    outline: none;
+  }
+  form.contact-form textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  form.contact-form button {
+    background-color: #1abc9c;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  form.contact-form button:hover {
+    background-color: #16a085;
+  }
+  form.contact-form .error {
+    color: #e74c3c;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  /* To-Do List Styling */
+  section.todo-list {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  section.todo-list h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+  }
+  .todo-input {
+    display: flex;
+    margin-bottom: 1rem;
+  }
+  .todo-input input[type="text"] {
+    flex-grow: 1;
+    padding: 0.7rem;
+    font-size: 1rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  .todo-input input[type="text"]:focus {
+    border-color: #1abc9c;
+  }
+  .todo-input button {
+    background-color: #1abc9c;
+    border: none;
+    padding: 0 1.25rem;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+  }
+  .todo-input button:hover {
+    background-color: #16a085;
+  }
+  ul.todo-items {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul.todo-items li {
+    background-color: #ecf0f1;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  ul.todo-items li button.delete-btn {
+    background-color: #e74c3c;
+    border: none;
+    color: white;
+    padding: 0.25rem 0.6rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  ul.todo-items li button.delete-btn:hover {
+    background-color: #c0392b;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#contact">Contact</a>
+  <a href="#todo">To-Do List</a>
+</nav>
+
+<main>
+  <!-- Contact Form Section -->
+  <form id="contactForm" class="contact-form" novalidate>
+    <h2>Contact Us</h2>
+    <div id="formError" class="error" aria-live="polite"></div>
+    <label for="name">Name *</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+    <label for="email">Email *</label>
+    <input type="email" id="email" name="email" placeholder="example@mail.com" required />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Write your message here..."></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <!-- To-Do List Section -->
+  <section id="todo" class="todo-list">
+    <h2>To-Do List</h2>
+    <div class="todo-input">
+      <input type="text" id="todoInput" placeholder="Add new task..." aria-label="Add new task" />
+      <button id="addTodoBtn" aria-label="Add task">Add</button>
+    </div>
+    <ul id="todoItems" class="todo-items" aria-live="polite" aria-relevant="additions removals"></ul>
+  </section>
+</main>
+
+<script>
+  // JavaScript Form Validation
+  const contactForm = document.getElementById('contactForm');
+  const formError = document.getElementById('formError');
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formError.textContent = ''; // Reset errors
+
+    // Get form values
+    const name = contactForm.name.value.trim();
+    const email = contactForm.email.value.trim();
+
+    // Validate required fields
+    if (!name) {
+      formError.textContent = 'Please enter your name.';
+      contactForm.name.focus();
+      return;
+    }
+
+    if (!email) {
+      formError.textContent = 'Please enter your email.';
+      contactForm.email.focus();
+      return;
+    }
+
+    // Validate email format regex (simple but effective)
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      formError.textContent = 'Please enter a valid email address.';
+      contactForm.email.focus();
+      return;
+    }
+
+    // If validation passes, submit form (for demo, just alert)
+    alert('Form submitted successfully!\nThank you, ' + name + '.');
+    contactForm.reset();
+  });
+
+  // Dynamic To-Do List Script
+  const todoInput = document.getElementById('todoInput');
+  const addTodoBtn = document.getElementById('addTodoBtn');
+  const todoItems = document.getElementById('todoItems');
+
+  function createTodoItem(taskText) {
+    const li = document.createElement('li');
+    li.textContent = taskText;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.setAttribute('aria-label', 'Delete task: ' + taskText);
+
+    deleteBtn.onclick = () => {
+      todoItems.removeChild(li);
+    };
+
+    li.appendChild(deleteBtn);
+    return li;
+  }
+
+  addTodoBtn.addEventListener('click', () => {
+    const task = todoInput.value.trim();
+    if (task) {
+      const todoItem = createTodoItem(task);
+      todoItems.appendChild(todoItem);
+      todoInput.value = '';
+      todoInput.focus();
+    }
+  });
+
+  // Optional: Enable adding with Enter key
+  todoInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      addTodoBtn.click();
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>
